@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>포스트잇 추상화 보드</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>포스트잇 추상화 보드</h1>
+      <p>포스트잇을 비슷한 것끼리 묶고, 문제 해결에 필요한 핵심 요소를 찾아봅니다.</p>
+    </div>
+    <div class="mode-switch">
+      <button id="teacherMode" class="active">교사용</button>
+      <button id="studentMode">학생용</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="teacherPanel" class="panel teacher">
+      <div class="teacher-grid">
+        <section class="card paste-card">
+          <div class="card-head">
+            <span class="badge">1</span>
+            <div>
+              <h2>하이러닝 캡처 붙여넣기</h2>
+              <p>이미지를 복사한 뒤 이 영역을 클릭하고 <b>Ctrl+V</b> 하세요.</p>
+            </div>
+          </div>
+          <div id="pasteZone" class="paste-zone" tabindex="0">
+            <div class="paste-placeholder">
+              <strong>이미지 붙여넣기</strong>
+              <span>포스트잇 색 영역을 찾아 카드로 변환합니다.</span>
+            </div>
+            <img id="previewImage" alt="" />
+          </div>
+          <div class="actions">
+            <button id="extractBtn">포스트잇 자동 추출</button>
+            <button id="sampleBtn" class="secondary">예시 포스트잇 불러오기</button>
+            <button id="clearBtn" class="ghost">초기화</button>
+          </div>
+          <p id="ocrStatus" class="status">대기 중</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="badge">2</span>
+            <div>
+              <h2>추출된 포스트잇 확인</h2>
+              <p>OCR 결과가 어색하면 바로 고쳐 주세요. 빈 포스트잇도 추가할 수 있습니다.</p>
+            </div>
+          </div>
+          <div id="noteEditor" class="note-editor"></div>
+          <button id="addNoteBtn" class="secondary full">포스트잇 추가</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="badge">3</span>
+            <div>
+              <h2>조 만들기</h2>
+              <p>한 줄에 한 조씩 입력하면 학생용 첫 화면에 나타납니다.</p>
+            </div>
+          </div>
+          <textarea id="teamInput" rows="7">1조
+2조
+3조
+4조
+5조
+6조</textarea>
+          <button id="publishBtn" class="full">학생 화면에 배포</button>
+          <p class="share">학생 접속 주소: <strong id="studentUrl"></strong></p>
+        </section>
+      </div>
+
+      <section class="card dashboard-card">
+        <div class="card-head">
+          <span class="badge">실시간</span>
+          <div>
+            <h2>모든 조 진행 현황</h2>
+            <p>학생들이 이동한 포스트잇과 그룹 이름이 자동으로 반영됩니다.</p>
+          </div>
+        </div>
+        <div id="teacherDashboard" class="dashboard"></div>
+      </section>
+    </section>
+
+    <section id="studentPanel" class="panel student hidden">
+      <section id="teamSelectCard" class="card join-card">
+        <h2>내 조 선택하기</h2>
+        <p>선생님이 만든 조를 선택하면 그룹화 보드로 이동합니다.</p>
+        <div id="teamButtons" class="team-buttons"></div>
+      </section>
+
+      <section id="boardCard" class="board-wrap hidden">
+        <div class="board-head">
+          <div>
+            <button id="backToTeams" class="ghost">← 조 선택</button>
+            <h2 id="boardTitle">1조 그룹화 보드</h2>
+            <p>비슷한 포스트잇을 드래그해서 그룹 네모 안에 넣고, 그룹 이름을 붙이세요.</p>
+          </div>
+          <label class="group-select">
+            그룹 수
+            <select id="groupCount">
+              <option>2</option>
+              <option>3</option>
+              <option selected>4</option>
+              <option>5</option>
+              <option>6</option>
+              <option>7</option>
+              <option>8</option>
+            </select>
+          </label>
+        </div>
+        <div id="pool" class="pool dropzone" data-group="pool">
+          <div class="zone-title">아직 그룹화하지 않은 포스트잇</div>
+          <div class="notes"></div>
+        </div>
+        <div id="groups" class="groups"></div>
+      </section>
+    </section>
+  </main>
+
+  <canvas id="workCanvas" class="hidden"></canvas>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: postit-abstraction-board
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"

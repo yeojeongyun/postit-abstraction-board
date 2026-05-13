@@ -1,0 +1,13 @@
+{
+  "name": "postit-abstraction-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Post-it abstraction board for classroom grouping and core element extraction.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
